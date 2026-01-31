@@ -1,0 +1,71 @@
+Table: Prevalence of findings and uncertainty rates across the CheXpert cohort.
+
+Pathology                    Is_Competition    Unc_Rate   Pos_Rate   Total_N
+---------------------------  ---------------  ---------  ---------  --------
+Lung Lesion                  Standard             14.63      41.14    224314
+No Finding                   Standard             12.39      36.57    224314
+Fracture                     Standard              9.57      31.47    224314
+Lung Opacity                 Standard              9.06      14.13    224314
+Pleural Other                Standard              9.04      28.83    224314
+Support Devices              Standard              8.85      29.57    224314
+Pneumothorax                 Standard              6.90      35.36    224314
+Enlarged Cardiomediastinum   Standard              5.92      30.69    224314
+Pneumonia                    Standard              3.80      25.13    224314
+Cardiomegaly                 Competition          37.84      27.40    224314
+Edema                        Competition          36.38       8.65    224314
+Pleural Effusion             Competition          32.36      44.49    224314
+Consolidation                Competition          21.38      25.89    224314
+Atelectasis                  Competition          18.50      13.24    224314
+
+Table: Comparative metrics across uncertainty handling strategies.
+
+Strategy           Mean_AUROC   SD_AUROC   Mean_ECE   Mean_Brier   Reliability_Index
+----------------  -----------  ---------  ---------  -----------  ------------------
+Bayesian (Ours)        0.9218     0.0154     0.0132       0.0625             14.5485
+U-Ignore               0.7943     0.0150     0.1005       0.1496              4.7771
+U-Zero                 0.7612     0.0130     0.1159       0.2074              3.2446
+U-One                  0.7259     0.0121     0.2493       0.2164              2.5183
+
+
+Table: Performance subset focusing strictly on the five competition-relevant findings.
+
+Strategy           Comp_AUROC   Comp_ECE   Comp_Brier
+----------------  -----------  ---------  -----------
+U-Zero                 0.7566     0.1197       0.2112
+U-One                  0.7304     0.2404       0.2009
+U-Ignore               0.7946     0.0893       0.1534
+Bayesian (Ours)        0.9234     0.0161       0.0609
+
+Table: Detailed AUROC comparison showing improvement per pathology.
+
+Pathology                     U-Ignore   Bayesian (Ours)    Delta
+---------------------------  ---------  ----------------  -------
+Pneumothorax                    0.7775            0.9436   0.1661
+Support Devices                 0.7897            0.9477   0.1580
+Enlarged Cardiomediastinum      0.7740            0.9290   0.1550
+Consolidation                   0.7785            0.9245   0.1460
+No Finding                      0.7774            0.9225   0.1451
+Atelectasis                     0.7847            0.9228   0.1382
+Edema                           0.8109            0.9403   0.1295
+Cardiomegaly                    0.7932            0.9102   0.1170
+Pleural Other                   0.7862            0.9003   0.1141
+Fracture                        0.8089            0.9226   0.1136
+Pleural Effusion                0.8060            0.9194   0.1134
+Lung Lesion                     0.8067            0.9171   0.1104
+Pneumonia                       0.8172            0.9112   0.0940
+Lung Opacity                    0.8090            0.8937   0.0847
+
+Table: Impact of MCAR, MAR, and MNAR on model calibration (ECE).
+
+Strategy             MCAR      MAR     MNAR
+----------------  -------  -------  -------
+U-Zero             0.1049   0.1285   0.3449
+U-One              0.0563   0.1124   0.2210
+U-Ignore           0.1371   0.2129   0.2630
+Bayesian (Ours)    0.0247   0.0194   0.0136
+
+Table: Statistical distribution of epistemic uncertainty captured via MC Dropout.
+
+     Min       Q1   Median      Mean        Q3       Max
+--------  -------  -------  --------  --------  --------
+ 0.07855   0.1189   0.1258   0.12486   0.13198   0.15592
